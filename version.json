@@ -1,6 +1,6 @@
 {
-  "code": 7,
-  "file": "switchboard-7.apk",
-  "sha256": "3d0dfd6f8ddcc141b13319112af643bb58b846f02c1becc61de5775cd36b9f83",
-  "notes": "Switchboard can now update itself. Your layout stays as it is."
+  "code": 8,
+  "file": "switchboard-8.apk",
+  "sha256": "8efdb73618a7aa0bf0377c56f3e9aa2e91b0f505c1a410972b2cd997f2170252",
+  "notes": "Home screen pages: swipe left for the next one. Each page has its own widgets and apps. Hold an empty bit to add or remove pages."
 }
