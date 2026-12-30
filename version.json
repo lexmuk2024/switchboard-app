@@ -1,6 +1,6 @@
 {
-  "code": 8,
-  "file": "switchboard-8.apk",
-  "sha256": "8efdb73618a7aa0bf0377c56f3e9aa2e91b0f505c1a410972b2cd997f2170252",
-  "notes": "Home screen pages: swipe left for the next one. Each page has its own widgets and apps. Hold an empty bit to add or remove pages."
+  "code": 14,
+  "file": "switchboard-14.apk",
+  "sha256": "7888855c1d01c06aae52b9b55730e96f6a00187be4a21880c7fc596aa67b6021",
+  "notes": "Lots new: weather, AVR Radio, Nova Scotia time and the Axemen under the clock. Voice commands on the mic button. Folders and Tidy up. Bluetooth built in. Websites as pages. Clean up the phone."
 }
