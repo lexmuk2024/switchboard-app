@@ -1,6 +1,6 @@
 {
-  "code": 23,
-  "file": "switchboard-23.apk",
-  "sha256": "82409c10e1c4bddfd85a1628f4945a90a23800a7d85a756f5c41cbba17f96ad1",
-  "notes": "New front page: one big mic. It shows your words as you speak. Your apps are one swipe left, then Canada. Voice can delete, move and undo. Theme is at the top of the menu."
+  "code": 25,
+  "file": "switchboard-25.apk",
+  "sha256": "5478afea8a828e61bb94514b1479fcab970c0efd4534ab37b0560f04d54a68d9",
+  "notes": "Snow and storm warnings for Cape Breton, from Environment Canada: a banner on the Canada page and a notification. The clock is centred over the mic."
 }
