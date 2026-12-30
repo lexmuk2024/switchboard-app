@@ -1,6 +1,6 @@
 {
-  "code": 19,
-  "file": "switchboard-19.apk",
-  "sha256": "9c38da1874ecd84ed460eaf44462f86843556a0420ab171204ae0a89f6b15985",
-  "notes": "Fixes the smearing when you change the look. Icons are back in full colour. Canada has its own page: swipe left."
+  "code": 20,
+  "file": "switchboard-20.apk",
+  "sha256": "0d5e1f8352f605f2d8d5028d13a93487c0103a193e4db50bcd2f8a7384afb12f",
+  "notes": "Voice does things now. Tap the mic: \"dentist Tuesday at 3\", \"note, buy twin and earth\", \"WhatsApp someone\", \"what's on tomorrow\", \"good morning\". Make your own under Voice and routines."
 }
