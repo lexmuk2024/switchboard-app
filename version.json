@@ -1,6 +1,6 @@
 {
-  "code": 20,
-  "file": "switchboard-20.apk",
-  "sha256": "0d5e1f8352f605f2d8d5028d13a93487c0103a193e4db50bcd2f8a7384afb12f",
-  "notes": "Voice does things now. Tap the mic: \"dentist Tuesday at 3\", \"note, buy twin and earth\", \"WhatsApp someone\", \"what's on tomorrow\", \"good morning\". Make your own under Voice and routines."
+  "code": 23,
+  "file": "switchboard-23.apk",
+  "sha256": "82409c10e1c4bddfd85a1628f4945a90a23800a7d85a756f5c41cbba17f96ad1",
+  "notes": "New front page: one big mic. It shows your words as you speak. Your apps are one swipe left, then Canada. Voice can delete, move and undo. Theme is at the top of the menu."
 }
