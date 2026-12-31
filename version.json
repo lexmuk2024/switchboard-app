@@ -1,6 +1,6 @@
 {
-  "code": 41,
-  "file": "switchboard-41.apk",
-  "sha256": "ce3e682f12fe109aa6bd2bc0282a63961f7d0fe767c94f7840b42e51e6f1134a",
-  "notes": "The family dial now matches the front page, with people called out at the corners. Tap a name for their news, or hold it to choose a photo or say they're home. Food is now always on the app ring, even with nothing in it."
+  "code": 42,
+  "file": "switchboard-42.apk",
+  "sha256": "f25c789d54a1988bf3e42e02a1eca25755aba532a99481e40afa4d5e8b3deaf3",
+  "notes": "The family dial can now show when you're home or out, and how far. Open the family page and tap Show when I'm home or out."
 }
