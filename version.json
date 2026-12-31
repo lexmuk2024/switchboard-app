@@ -1,6 +1,6 @@
 {
-  "code": 27,
-  "file": "switchboard-27.apk",
-  "sha256": "28e9ae3316ae3e4bd7af6af80015d5597e586cd781f8ad452e91cb804da86875",
-  "notes": "The new front page: a cockpit dial with the mic in the middle and everything wired round it. Tap any reading to open it. Northern lights and your own wallpaper are still under Theme."
+  "code": 29,
+  "file": "switchboard-29.apk",
+  "sha256": "8c451b27e68a78044f41b4dd813e09ea90fb97913d6581927a7bf90527405720",
+  "notes": "The app ring: swipe left once for all your apps in groups round the mic, what you usually open about now, and a clear out of what you never use. Email from your main account, charging speed and time to full on the front. All your calendars show as one."
 }
