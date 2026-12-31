@@ -1,6 +1,6 @@
 {
-  "code": 25,
-  "file": "switchboard-25.apk",
-  "sha256": "5478afea8a828e61bb94514b1479fcab970c0efd4534ab37b0560f04d54a68d9",
-  "notes": "Snow and storm warnings for Cape Breton, from Environment Canada: a banner on the Canada page and a notification. The clock is centred over the mic."
+  "code": 27,
+  "file": "switchboard-27.apk",
+  "sha256": "28e9ae3316ae3e4bd7af6af80015d5597e586cd781f8ad452e91cb804da86875",
+  "notes": "The new front page: a cockpit dial with the mic in the middle and everything wired round it. Tap any reading to open it. Northern lights and your own wallpaper are still under Theme."
 }
