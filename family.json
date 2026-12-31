@@ -1,6 +1,6 @@
 {
-  "code": 5,
-  "file": "family-5.apk",
-  "sha256": "09547901d871bd8bb765a7634d6b9e382d01b94b7d13507de63d4222926ce52a",
-  "notes": "The invite now has the app link and all the steps in it, so it's the only message people need."
+  "code": 6,
+  "file": "family-6.apk",
+  "sha256": "c25f8e85763c2a719515d3c994252a4deb3efdeda5b5bf05185c3e64ffba8b70",
+  "notes": "Your launcher's family dial can now ask for everyone's latest position."
 }
