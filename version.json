@@ -1,6 +1,6 @@
 {
-  "code": 39,
-  "file": "switchboard-39.apk",
-  "sha256": "bed723f7e02499e0da79408b13ef832065cdfce3665381369111e3a54066acc6",
-  "notes": "The family and PC dials, done properly: names in the ring, bigger faces, no more muddy colours. Hold a face to choose a photo, say they're home, or say that's you."
+  "code": 41,
+  "file": "switchboard-41.apk",
+  "sha256": "ce3e682f12fe109aa6bd2bc0282a63961f7d0fe767c94f7840b42e51e6f1134a",
+  "notes": "The family dial now matches the front page, with people called out at the corners. Tap a name for their news, or hold it to choose a photo or say they're home. Food is now always on the app ring, even with nothing in it."
 }
