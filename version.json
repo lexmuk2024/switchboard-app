@@ -1,6 +1,6 @@
 {
-  "code": 31,
-  "file": "switchboard-31.apk",
-  "sha256": "215517f83ea91dd357f8116ad52a2b0bbb4b5f902751cf6d96ed82e497d7ddf1",
-  "notes": "The PC page: wake your PC from the middle, open Steam, saved web pages and apps on it from the ring, lock it, sleep it or shut it down. It needs the helper on the PC."
+  "code": 33,
+  "file": "switchboard-33.apk",
+  "sha256": "163d32250aa5dc3ddf7a755ea674ccb0c6f0084029d3f16e3113b69c309321d5",
+  "notes": "Run a finger round any dial. On the front it changes what you see: weather, your day, messages, Canada, your phone. Hold a corner to put something else there. On the app ring it picks a group, and inside a group or on the PC page it turns. Time to full now goes by how fast it's really charging."
 }
