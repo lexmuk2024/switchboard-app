@@ -1,6 +1,6 @@
 {
-  "code": 30,
-  "file": "switchboard-30.apk",
-  "sha256": "f71dde3e542a7852293672f657b10ae395150b6945e5e1e942719af046cdb3d4",
-  "notes": "Charging speed and time to full are steadier. A Garden group, and better sorting. Two reminders for the same event become one."
+  "code": 31,
+  "file": "switchboard-31.apk",
+  "sha256": "215517f83ea91dd357f8116ad52a2b0bbb4b5f902751cf6d96ed82e497d7ddf1",
+  "notes": "The PC page: wake your PC from the middle, open Steam, saved web pages and apps on it from the ring, lock it, sleep it or shut it down. It needs the helper on the PC."
 }
