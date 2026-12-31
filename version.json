@@ -1,6 +1,6 @@
 {
-  "code": 47,
-  "file": "switchboard-47.apk",
-  "sha256": "d7af28f3dd2312e67104f142cc59b6383f4652772ae6f62ada15c2064b5556ff",
-  "notes": "You can teach the mic your own commands by talking. Say \"When I say leaving work, take me home and play AVR\", or \"Teach you something\" and it asks you. \"What have I taught you\" shows the list, and \"Forget\" with the name gets rid of one."
+  "code": 48,
+  "file": "switchboard-48.apk",
+  "sha256": "3bd33de6610a1d76f94c4271b077c30419e2829ddcbd9a05925321c32052e387",
+  "notes": "The family dial now shows everyone who has joined our own Family app: home, or how far away, with their picture and battery. Tap someone, then the middle, to see them on the map. The PC page also stops saying Off when the PC is just slow to answer."
 }
