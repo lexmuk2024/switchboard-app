@@ -1,6 +1,6 @@
 {
-  "code": 29,
-  "file": "switchboard-29.apk",
-  "sha256": "8c451b27e68a78044f41b4dd813e09ea90fb97913d6581927a7bf90527405720",
-  "notes": "The app ring: swipe left once for all your apps in groups round the mic, what you usually open about now, and a clear out of what you never use. Email from your main account, charging speed and time to full on the front. All your calendars show as one."
+  "code": 30,
+  "file": "switchboard-30.apk",
+  "sha256": "f71dde3e542a7852293672f657b10ae395150b6945e5e1e942719af046cdb3d4",
+  "notes": "Charging speed and time to full are steadier. A Garden group, and better sorting. Two reminders for the same event become one."
 }
