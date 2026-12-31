@@ -1,6 +1,6 @@
 {
-  "code": 6,
-  "file": "family-6.apk",
-  "sha256": "c25f8e85763c2a719515d3c994252a4deb3efdeda5b5bf05185c3e64ffba8b70",
-  "notes": "Your launcher's family dial can now ask for everyone's latest position."
+  "code": 9,
+  "file": "family-9.apk",
+  "sha256": "745f03bda87f1d6701c162d271d9ea65a415d22059c53d14f408533851c1298c",
+  "notes": "A live map with everyone's face on it. Tap someone for the street they're on, how far away they are and their battery, with buttons to open them in Google Maps or get directions. All shows everyone, Me finds you."
 }
