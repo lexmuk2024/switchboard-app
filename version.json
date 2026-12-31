@@ -1,6 +1,6 @@
 {
-  "code": 37,
-  "file": "switchboard-37.apk",
-  "sha256": "1772a9274f92a07d4f811d96dfb2ec97dac54127ca22d759f8cf03ddc0ab8296",
-  "notes": "Food and Home groups on the app ring. The family dial: everyone round the ring with where Life360 last said they were. Trace round to pick someone, tap the middle for the Life360 map, or ask \"Where's\" and a name."
+  "code": 39,
+  "file": "switchboard-39.apk",
+  "sha256": "bed723f7e02499e0da79408b13ef832065cdfce3665381369111e3a54066acc6",
+  "notes": "The family and PC dials, done properly: names in the ring, bigger faces, no more muddy colours. Hold a face to choose a photo, say they're home, or say that's you."
 }
