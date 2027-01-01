@@ -1,6 +1,6 @@
 {
-  "code": 48,
-  "file": "switchboard-48.apk",
-  "sha256": "3bd33de6610a1d76f94c4271b077c30419e2829ddcbd9a05925321c32052e387",
-  "notes": "The family dial now shows everyone who has joined our own Family app: home, or how far away, with their picture and battery. Tap someone, then the middle, to see them on the map. The PC page also stops saying Off when the PC is just slow to answer."
+  "code": 49,
+  "file": "switchboard-49.apk",
+  "sha256": "dac46ba80ed2a61757f67c6b3d5bd78f8926df47e7dfb36e6f3cac8ca6827dcd",
+  "notes": "Tap the waiting number on the front page to see who it's all from, then tap one to open it. Messages also lists names and what they said."
 }
