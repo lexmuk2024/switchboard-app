@@ -13,7 +13,7 @@
   if (!m) { warn('Part of this link is missing. Ask for it again, then tap the whole thing.'); return }
   keep('family', m[0])
   var raw = un64(m[1].replace(/-/g, '+').replace(/_/g, '/') + '='), script = m[2], name = decodeURIComponent(m[3]), me = m[4], exec = test ? '/relay' : 'https://script.google.com/macros/s/' + script + '/exec'
-  var key, family, secret, faces = {}, names = {}, people = [], paused = false, chosen = null, pins = {}, map, placed = false, ready = false, heard = false
+  var key, family, secret, faces = {}, names = {}, people = [], paused = false, chosen = null, pins = {}, map, goog, placed = false, ready = false, heard = false
   // Saved to the Home Screen it starts with nothing remembered, so it goes straight to the map
   var saved = !!navigator.standalone || matchMedia('(display-mode: standalone)').matches
 
@@ -44,29 +44,39 @@
   function far(p) { var a = people.find(function (x) { return x.id === me }); if (!a || a.paused || p.paused || p.id === me) return null; var d = L.latLng(a.lat, a.lon).distanceTo([p.lat, p.lon]) / 1609.344; return d < .1 ? 'right by you' : d < 10 ? d.toFixed(1) + ' miles from you' : Math.round(d) + ' miles from you' }
   function face(p) { var e = el('div', 'face', faces[p.id] ? '' : p.name.slice(0, 1).toUpperCase()); if (faces[p.id]) e.style.backgroundImage = 'url(data:image/jpeg;base64,' + faces[p.id].v.replace(/[^A-Za-z0-9+/=]/g, '') + ')'; return e }
   function about(p) { return p.paused ? 'Paused ' + ago(p.at) : [far(p), ago(p.at), 'battery ' + p.battery + '%'].filter(Boolean).join(', ') }
-  function everyone() { var l = people.filter(function (p) { return !p.paused }); if (l.length) { placed = true; map.fitBounds(l.map(function (p) { return [p.lat, p.lon] }), { paddingTopLeft: [50, 110], paddingBottomRight: [50, 30], maxZoom: 16 }) } }
-  function choose(id) { chosen = id; draw(); var p = people.find(function (x) { return x.id === id }); if (p && !p.paused) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16)); $('list').scrollTop = 0 }
+  function spot(p) { return { lat: p.lat, lng: p.lon } }
+  function everyone() { var l = people.filter(function (p) { return !p.paused }); if (l.length && (goog || map)) { placed = true; if (goog) goog.fit(l.map(spot)); else map.fitBounds(l.map(function (p) { return [p.lat, p.lon] }), { paddingTopLeft: [50, 110], paddingBottomRight: [50, 30], maxZoom: 16 }) } }
+  function choose(id) { chosen = id; draw(); var p = people.find(function (x) { return x.id === id }); if (p && !p.paused && goog) goog.go(spot(p)); else if (p && !p.paused && map) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16)); $('list').scrollTop = 0 }
 
   function draw() {
     if (!ready) return
     var on = {}
     people.forEach(function (p) {
-      if (p.paused) return; on[p.id] = 1
-      var e = el('div', 'pin' + (p.id === me ? ' me' : '') + (Date.now() - p.at > 18e5 ? ' old' : '')); e.append(face(p), el('i'), el('em', '', p.name)); var icon = L.divIcon({ html: e, className: '', iconSize: [0, 0] })
+      if (p.paused || !(goog || map)) return; on[p.id] = 1
+      var e = el('div', 'pin' + (p.id === me ? ' me' : '') + (Date.now() - p.at > 18e5 ? ' old' : '')); e.append(face(p), el('i'), el('em', '', p.name)); if (goog) { goog.put(p.id, spot(p), e, function () { choose(p.id) }); return } var icon = L.divIcon({ html: e, className: '', iconSize: [0, 0] })
       if (pins[p.id]) pins[p.id].setLatLng([p.lat, p.lon]).setIcon(icon); else pins[p.id] = L.marker([p.lat, p.lon], { icon: icon, title: p.name }).addTo(map).on('click', function () { choose(p.id) })
     })
+    if (goog) goog.drop(on)
     for (var id in pins) if (!on[id]) { pins[id].remove(); delete pins[id] }
     if (!placed) everyone()
     var mine = people.find(function (p) { return p.id === me }); $('me').textContent = paused ? "You're paused. Nobody can see where you are." : !heard ? 'Looking for everyone' : !mine ? "Nothing has come from OwnTracks on this iPhone yet, so nobody can see you. Tap Show the setup steps below." : Date.now() - mine.at > 432e5 ? 'Nothing sent since ' + ago(mine.at) + '. Open OwnTracks once to start it again.' : "You're sharing. Last sent " + ago(mine.at) + '.'; $('me').className = heard && !paused && (!mine || Date.now() - mine.at > 432e5) ? 'warm' : ''
     $('pause').textContent = paused ? 'Share again' : 'Pause sharing'; $('pic').textContent = faces[me] ? 'Change my picture' : 'Choose my picture'
     $('people').replaceChildren.apply($('people'), people.filter(function (p) { return p.id !== me }).map(function (p) { var r = el('button', 'row'), t = el('div'); t.append(el('b', '', p.name), el('span', p.paused ? 'warm' : '', about(p))); r.append(face(p), t); r.onclick = function () { if (!p.paused) choose(p.id) }; return r }))
     var c = people.find(function (p) { return p.id === chosen && !p.paused }); $('card').hidden = !c
-    if (c) { var at = c.lat.toFixed(6) + ',' + c.lon.toFixed(6), q = el('div'); [['Apple Maps', 'https://maps.apple.com/?ll=' + at + '&q=' + encodeURIComponent(c.name)], ['Google Maps', 'https://www.google.com/maps/search/?api=1&query=' + at], ['Directions', 'https://maps.apple.com/?daddr=' + at]].forEach(function (x) { if (x[0] === 'Directions' && c.id === me) return; var a = el('a', 'b go', x[0]); a.href = x[1]; a.rel = 'noreferrer'; q.append(a) }); $('card').replaceChildren(el('b', '', c.id === me ? 'You' : c.name), el('p', '', about(c)), q); if (c.give > 100) q.before(el('p', '', 'Only a rough position, to about ' + Math.round(c.give) + ' metres')) }
+    if (c) { var at = c.lat.toFixed(6) + ',' + c.lon.toFixed(6), q = el('div'); [['Apple Maps', 'https://maps.apple.com/?ll=' + at + '&q=' + encodeURIComponent(c.name)], ['Google Maps', 'https://www.google.com/maps/search/?api=1&query=' + at], ['Directions', 'https://maps.apple.com/?daddr=' + at], ['Street View', 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + at]].forEach(function (x) { if (x[0] === 'Directions' && c.id === me) return; var a = el('a', 'b go', x[0]); a.href = x[1]; a.rel = 'noreferrer'; if (x[0] === 'Street View' && goog) a.onclick = function (e) { e.preventDefault(); $('all').hidden = true; goog.street(spot(c), function () { $('all').hidden = false }) }; q.append(a) }); $('card').replaceChildren(el('b', '', c.id === me ? 'You' : c.name), el('p', '', about(c)), q); if (c.give > 100) q.before(el('p', '', 'Only a rough position, to about ' + Math.round(c.give) + ' metres')) }
   }
 
   function show(on) { ready = on; $('setup').hidden = on; $('app').hidden = !on; $('home').hidden = saved
-    if (on && !map) { map = L.map('map', { zoomControl: true, attributionControl: true }).setView([52, -1], 6); map.attributionControl.setPrefix(false); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', referrerPolicy: 'origin' }).addTo(map) }
-    if (on) { map.invalidateSize(); draw() } }
+    if (on && !map && !goog && !trying) google()
+    if (on) { if (map) map.invalidateSize(); draw() } }
+  // Google's map if it'll come, or else the plain one
+  var trying = false
+  function google() { trying = true; var f = el('iframe'), over = false; f.title = 'Map'; f.src = 'map.html'
+    function plain() { if (over && !goog) return; over = true; goog = null; f.remove(); $('all').hidden = false; $('map').className = ''; streets(); placed = false; draw() }
+    f.onload = function () { var w = f.contentWindow.familyMap; if (!w) return plain(); w.broke = plain; w.ready.then(function () { if (over) return; over = true; goog = w; draw() }, function () { if (!over) plain() }) }
+    $('map').className = 'goog'; $('map').append(f); setTimeout(function () { if (!over) plain() }, 15000) }
+  function streets() { if (!map) { map = L.map('map', { zoomControl: true, attributionControl: true }).setView([52, -1], 6); map.attributionControl.setPrefix(false); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', referrerPolicy: 'origin' }).addTo(map) }
+  }
   var busy = false
   async function go() { if (busy || document.hidden) return; busy = true; try { await look(); warn(''); draw() } catch (e) { warn(e.message === 'Failed to fetch' || e.message === 'Load failed' ? "Can't get through. Check the internet." : e.message) } busy = false }
   async function act(f) { try { await f(); await look(); warn(''); draw() } catch (e) { warn(e.message) } }
