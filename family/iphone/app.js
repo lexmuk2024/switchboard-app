@@ -13,7 +13,9 @@
   if (!m) { warn('Part of this link is missing. Ask for it again, then tap the whole thing.'); return }
   keep('family', m[0])
   var raw = un64(m[1].replace(/-/g, '+').replace(/_/g, '/') + '='), script = m[2], name = decodeURIComponent(m[3]), me = m[4], exec = test ? '/relay' : 'https://script.google.com/macros/s/' + script + '/exec'
-  var key, family, secret, faces = {}, names = {}, people = [], paused = false, chosen = null, pins = {}, map, placed = false, ready = false
+  var key, family, secret, faces = {}, names = {}, people = [], paused = false, chosen = null, pins = {}, map, placed = false, ready = false, heard = false
+  // Saved to the Home Screen it starts with nothing remembered, so it goes straight to the map
+  var saved = !!navigator.standalone || matchMedia('(display-mode: standalone)').matches
 
   async function ask() {
     var r = await fetch(exec, { method: 'POST', body: [family].concat([].slice.call(arguments)).join('\n'), headers: { 'Content-Type': 'text/plain' }, referrerPolicy: 'no-referrer' })
@@ -33,7 +35,7 @@
     }
     for (var id in holds) if (names[id]) got.push({ id: id, name: names[id].v, at: holds[id], paused: true })
     if (!rows.some(function (w) { return w[0] === 'n' && w[1] === me })) throw Error("You're not in this family any more. Ask for a new link.")
-    people = got.sort(function (a, b) { return a.name.localeCompare(b.name) }); paused = !!holds[me]
+    heard = true; people = got.sort(function (a, b) { return a.name.localeCompare(b.name) }); paused = !!holds[me]
     for (w of rows) if (w[0] === 'f') try { await extra('f', w[1], w[2], faces) } catch (e) { }
     if (ready === false && people.some(function (p) { return p.id === me })) { keep('set', '1'); show(true) }
   }
@@ -55,14 +57,14 @@
     })
     for (var id in pins) if (!on[id]) { pins[id].remove(); delete pins[id] }
     if (!placed) everyone()
-    var mine = people.find(function (p) { return p.id === me }); $('me').textContent = paused ? "You're paused. Nobody can see where you are." : mine ? "You're sharing. Last sent " + ago(mine.at) + '.' : "Nothing from OwnTracks yet. Check the setup steps."
+    var mine = people.find(function (p) { return p.id === me }); $('me').textContent = paused ? "You're paused. Nobody can see where you are." : !heard ? 'Looking for everyone' : !mine ? "Nothing has come from OwnTracks on this iPhone yet, so nobody can see you. Tap Show the setup steps below." : Date.now() - mine.at > 432e5 ? 'Nothing sent since ' + ago(mine.at) + '. Open OwnTracks once to start it again.' : "You're sharing. Last sent " + ago(mine.at) + '.'; $('me').className = heard && !paused && (!mine || Date.now() - mine.at > 432e5) ? 'warm' : ''
     $('pause').textContent = paused ? 'Share again' : 'Pause sharing'; $('pic').textContent = faces[me] ? 'Change my picture' : 'Choose my picture'
     $('people').replaceChildren.apply($('people'), people.filter(function (p) { return p.id !== me }).map(function (p) { var r = el('button', 'row'), t = el('div'); t.append(el('b', '', p.name), el('span', p.paused ? 'warm' : '', about(p))); r.append(face(p), t); r.onclick = function () { if (!p.paused) choose(p.id) }; return r }))
     var c = people.find(function (p) { return p.id === chosen && !p.paused }); $('card').hidden = !c
     if (c) { var at = c.lat.toFixed(6) + ',' + c.lon.toFixed(6), q = el('div'); [['Apple Maps', 'https://maps.apple.com/?ll=' + at + '&q=' + encodeURIComponent(c.name)], ['Google Maps', 'https://www.google.com/maps/search/?api=1&query=' + at], ['Directions', 'https://maps.apple.com/?daddr=' + at]].forEach(function (x) { if (x[0] === 'Directions' && c.id === me) return; var a = el('a', 'b go', x[0]); a.href = x[1]; a.rel = 'noreferrer'; q.append(a) }); $('card').replaceChildren(el('b', '', c.id === me ? 'You' : c.name), el('p', '', about(c)), q); if (c.give > 100) q.before(el('p', '', 'Only a rough position, to about ' + Math.round(c.give) + ' metres')) }
   }
 
-  function show(on) { ready = on; $('setup').hidden = on; $('app').hidden = !on; $('home').hidden = !!navigator.standalone
+  function show(on) { ready = on; $('setup').hidden = on; $('app').hidden = !on; $('home').hidden = saved
     if (on && !map) { map = L.map('map', { zoomControl: true, attributionControl: true }).setView([52, -1], 6); map.attributionControl.setPrefix(false); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', referrerPolicy: 'origin' }).addTo(map) }
     if (on) { map.invalidateSize(); draw() } }
   var busy = false
@@ -80,8 +82,10 @@
 
   ;(async function () {
     key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']); family = hex(await crypto.subtle.digest('SHA-256', join(enc.encode('family'), raw))); secret = hex(await crypto.subtle.digest('SHA-256', join(enc.encode('owntracks'), raw))).slice(0, 32)
-    var cfg = { _type: 'configuration', mode: 3, url: 'https://script.google.com/macros/s/' + script + '/exec?f=' + family + '&i=' + me, auth: false, username: 'family', deviceId: me.slice(0, 6), tid: (name.normalize('NFD').replace(/[^A-Za-z]/g, '') + 'XX').slice(0, 2).toUpperCase(), encryptionKey: secret, monitoring: 1, extendedData: true, locatorInterval: 120, locatorDisplacement: 100, cmd: false, allowRemoteLocation: false, ranging: false }
+    var cfg = { _type: 'configuration', mode: 3, url: 'https://script.google.com/macros/s/' + script + '/exec?f=' + family + '&i=' + me, auth: false, username: 'family', deviceId: me.slice(0, 6), tid: (name.normalize('NFD').replace(/[^A-Za-z]/g, '') + 'XX').slice(0, 2).toUpperCase(), encryptionKey: secret, monitoring: 1, extendedData: true, locatorInterval: 120, locatorDisplacement: 100, cmd: false, allowRemoteLocation: false, ranging: false,
+      // An area that moves with the phone. Leaving it wakes OwnTracks, sometimes even after it's been swiped away
+      waypoints: [{ _type: 'waypoint', desc: '+60follow', lat: 51, lon: 0.7, rad: 100, tst: 1700000000 }] }
     $('cfg').href = 'owntracks:///config?inline=' + encodeURIComponent(b64(enc.encode(JSON.stringify(cfg))))
-    show(keep('set') === '1'); go(); setInterval(go, 30000); document.addEventListener('visibilitychange', go)
+    show(saved || keep('set') === '1'); go(); setInterval(go, 30000); document.addEventListener('visibilitychange', go)
   })()
 })()
