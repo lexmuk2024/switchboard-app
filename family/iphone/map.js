@@ -16,6 +16,7 @@
       onRemove() { this.box.remove() }
       to(at, html) { this.at = new google.maps.LatLng(at); this.box.replaceChildren(html); if (this.getProjection()) this.draw() }
     }
+    map.addListener('click', function () { if (way.let) way.let() })
     google.maps.event.addListenerOnce(map, 'tilesloaded', function () { done.ok() })
   }
   way.put = function (id, at, html, tap) { var h = document.adoptNode(html); if (pins[id]) pins[id].to(at, h); else pins[id] = new Pin(new google.maps.LatLng(at), h, tap) }

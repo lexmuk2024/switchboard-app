@@ -46,7 +46,7 @@
   function about(p) { return p.paused ? 'Paused ' + ago(p.at) : [far(p), ago(p.at), 'battery ' + p.battery + '%'].filter(Boolean).join(', ') }
   function spot(p) { return { lat: p.lat, lng: p.lon } }
   function everyone() { var l = people.filter(function (p) { return !p.paused }); if (l.length && (goog || map)) { placed = true; if (goog) goog.fit(l.map(spot)); else map.fitBounds(l.map(function (p) { return [p.lat, p.lon] }), { paddingTopLeft: [50, 110], paddingBottomRight: [50, 30], maxZoom: 16 }) } }
-  function choose(id) { chosen = id; draw(); var p = people.find(function (x) { return x.id === id }); if (p && !p.paused && goog) goog.go(spot(p)); else if (p && !p.paused && map) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16)); $('list').scrollTop = 0 }
+  function choose(id) { chosen = id; draw(); var p = people.find(function (x) { return x.id === id }); if (p && !p.paused && goog) goog.go(spot(p)); else if (p && !p.paused && map) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16)) }
 
   function draw() {
     if (!ready) return
@@ -61,9 +61,10 @@
     if (!placed) everyone()
     var mine = people.find(function (p) { return p.id === me }); $('me').textContent = paused ? "You're paused. Nobody can see where you are." : !heard ? 'Looking for everyone' : !mine ? "Nothing has come from OwnTracks on this iPhone yet, so nobody can see you. Tap Show the setup steps below." : Date.now() - mine.at > 432e5 ? 'Nothing sent since ' + ago(mine.at) + '. Open OwnTracks once to start it again.' : "You're sharing. Last sent " + ago(mine.at) + '.'; $('me').className = heard && !paused && (!mine || Date.now() - mine.at > 432e5) ? 'warm' : ''
     $('pause').textContent = paused ? 'Share again' : 'Pause sharing'; $('pic').textContent = faces[me] ? 'Change my picture' : 'Choose my picture'
-    $('people').replaceChildren.apply($('people'), people.filter(function (p) { return p.id !== me }).map(function (p) { var r = el('button', 'row'), t = el('div'); t.append(el('b', '', p.name), el('span', p.paused ? 'warm' : '', about(p))); r.append(face(p), t); r.onclick = function () { if (!p.paused) choose(p.id) }; return r }))
-    var c = people.find(function (p) { return p.id === chosen && !p.paused }); $('card').hidden = !c
-    if (c) { var at = c.lat.toFixed(6) + ',' + c.lon.toFixed(6), q = el('div'); [['Apple Maps', 'https://maps.apple.com/?ll=' + at + '&q=' + encodeURIComponent(c.name)], ['Google Maps', 'https://www.google.com/maps/search/?api=1&query=' + at], ['Directions', 'https://maps.apple.com/?daddr=' + at], ['Street View', 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + at]].forEach(function (x) { if (x[0] === 'Directions' && c.id === me) return; var a = el('a', 'b go', x[0]); a.href = x[1]; a.rel = 'noreferrer'; if (x[0] === 'Street View' && goog) a.onclick = function (e) { e.preventDefault(); $('all').hidden = true; goog.street(spot(c), function () { $('all').hidden = false }) }; q.append(a) }); $('card').replaceChildren(el('b', '', c.id === me ? 'You' : c.name), el('p', '', about(c)), q); if (c.give > 100) q.before(el('p', '', 'Only a rough position, to about ' + Math.round(c.give) + ' metres')) }
+    var bad = $('me').className === 'warm' || paused; $('note').hidden = !bad; $('note').textContent = paused ? "You're paused" : mine ? 'Open OwnTracks once' : "You're not sharing yet"
+    var rest = people.filter(function (p) { return p.id !== me }); $('people').replaceChildren.apply($('people'), rest.length ? rest.map(function (p) { var b = el('button', 'who'), d = far(p); b.append(face(p), el('b', '', p.name), el('span', p.paused ? 'warm' : '', p.paused ? 'Paused' : !d ? ago(p.at) : d === 'right by you' ? 'With you' : d.replace(/ miles from you/, ' mi'))); b.onclick = function () { if (p.paused) alert(p.name + ' paused ' + ago(p.at) + '.'); else choose(p.id) }; return b }) : [el('p', '', heard ? 'Nobody else has joined yet.' : 'Looking for everyone')])
+    var c = people.find(function (p) { return p.id === chosen && !p.paused }); $('card').hidden = !c; $('people').hidden = !!c
+    if (c) { var at = c.lat.toFixed(6) + ',' + c.lon.toFixed(6), q = el('div'); [['Apple Maps', 'https://maps.apple.com/?ll=' + at + '&q=' + encodeURIComponent(c.name)], ['Google Maps', 'https://www.google.com/maps/search/?api=1&query=' + at], ['Directions', 'https://maps.apple.com/?daddr=' + at], ['Street View', 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + at]].forEach(function (x) { if (x[0] === 'Directions' && c.id === me) return; var a = el('a', 'b go', x[0]); a.href = x[1]; a.rel = 'noreferrer'; if (x[0] === 'Street View' && goog) a.onclick = function (e) { e.preventDefault(); $('all').hidden = $('notes').hidden = true; goog.street(spot(c), function () { $('all').hidden = $('notes').hidden = false }) }; q.append(a) }); $('card').replaceChildren(el('b', '', c.id === me ? 'You' : c.name), el('p', '', about(c)), q); if (c.give > 100) q.before(el('p', '', 'Only a rough position, to about ' + Math.round(c.give) + ' metres')) }
   }
 
   function show(on) { ready = on; $('setup').hidden = on; $('app').hidden = !on; $('home').hidden = saved
@@ -72,17 +73,20 @@
   // Google's map if it'll come, or else the plain one
   var trying = false
   function google() { trying = true; var f = el('iframe'), over = false; f.title = 'Map'; f.src = 'map.html'
-    function plain() { if (over && !goog) return; over = true; goog = null; f.remove(); $('all').hidden = false; $('map').className = ''; streets(); placed = false; draw() }
-    f.onload = function () { var w = f.contentWindow.familyMap; if (!w) return plain(); w.broke = plain; w.ready.then(function () { if (over) return; over = true; goog = w; draw() }, function () { if (!over) plain() }) }
+    function plain() { if (over && !goog) return; over = true; goog = null; f.remove(); $('all').hidden = $('notes').hidden = false; $('map').className = ''; streets(); placed = false; draw() }
+    f.onload = function () { var w = f.contentWindow.familyMap; if (!w) return plain(); w.broke = plain; w.ready.then(function () { if (over) return; over = true; goog = w; w.let = function () { chosen = null; draw() }; draw() }, function () { if (!over) plain() }) }
     $('map').className = 'goog'; $('map').append(f); setTimeout(function () { if (!over) plain() }, 15000) }
-  function streets() { if (!map) { map = L.map('map', { zoomControl: true, attributionControl: true }).setView([52, -1], 6); map.attributionControl.setPrefix(false); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', referrerPolicy: 'origin' }).addTo(map) }
+  function streets() { if (!map) { map = L.map('map', { zoomControl: true, attributionControl: true }).setView([52, -1], 6); map.attributionControl.setPrefix(false); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', referrerPolicy: 'origin' }).addTo(map); map.on('click', function () { chosen = null; draw() }) }
   }
   var busy = false
   async function go() { if (busy || document.hidden) return; busy = true; try { await look(); warn(''); draw() } catch (e) { warn(e.message === 'Failed to fetch' || e.message === 'Load failed' ? "Can't get through. Check the internet." : e.message) } busy = false }
   async function act(f) { try { await f(); await look(); warn(''); draw() } catch (e) { warn(e.message) } }
 
+  $('opt').onclick = $('note').onclick = function () { $('list').hidden = false }; $('back').onclick = function () { $('list').hidden = true }
+  // The map changes size when the card comes up, so put them back in the middle
+  var size = ''; new ResizeObserver(function () { var s = $('map').clientHeight + ''; if (s === size) return; size = s; if (map) map.invalidateSize(); var p = people.find(function (x) { return x.id === chosen && !x.paused }); if (p) setTimeout(function () { if (goog) goog.go(spot(p)); else if (map) map.setView([p.lat, p.lon]) }, 60) }).observe($('map'))
   $('hi').textContent = name + ', join us on Family'
-  $('skip').onclick = function () { keep('set', '1'); show(true) }; $('again').onclick = function () { keep('set', ''); ready = null; $('app').hidden = true; $('setup').hidden = false; window.scrollTo(0, 0) }; $('all').onclick = function () { chosen = null; draw(); everyone() }
+  $('skip').onclick = function () { keep('set', '1'); show(true) }; $('again').onclick = function () { keep('set', ''); ready = null; $('list').hidden = true; $('app').hidden = true; $('setup').hidden = false; window.scrollTo(0, 0) }; $('all').onclick = function () { chosen = null; draw(); everyone() }
   $('pause').onclick = function () { if (!paused && !confirm("Pause sharing? Nobody will see where you are until you turn it back on.")) return; act(function () { return ask(paused ? 'free' : 'hold', me) }) }
   $('pic').onclick = function () { $('file').click() }
   $('file').onchange = function () { var f = this.files[0]; this.value = ''; if (f) act(async function () {
