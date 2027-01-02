@@ -21,6 +21,9 @@
   }
   way.put = function (id, at, html, tap) { var h = document.adoptNode(html); if (pins[id]) pins[id].to(at, h); else pins[id] = new Pin(new google.maps.LatLng(at), h, tap) }
   way.drop = function (on) { for (var i in pins) if (!on[i]) { pins[i].setMap(null); delete pins[i] } }
+  var rings = []
+  way.places = function (l) { rings.forEach(function (r) { r.setMap(null) }); rings = []; l.forEach(function (x) { var at = { lat: x.lat, lng: x.lng }, e = document.createElement('span'); e.className = 'place'; e.textContent = x.name
+    rings.push(new google.maps.Circle({ map: map, center: at, radius: x.near, strokeColor: '#b58cff', strokeWeight: 1.5, strokeOpacity: .7, fillColor: '#b58cff', fillOpacity: .15, clickable: false })); var t = new Pin(new google.maps.LatLng(at), e, function () { }); t.box.style.zIndex = -1; rings.push(t) }) }
   way.fit = function (l) { if (l.length === 1) { map.setCenter(l[0]); map.setZoom(16); return } var b = new google.maps.LatLngBounds(); l.forEach(function (p) { b.extend(p) }); map.fitBounds(b, { top: 110, bottom: 30, left: 50, right: 50 }); google.maps.event.addListenerOnce(map, 'idle', function () { if (map.getZoom() > 16) map.setZoom(16) }) }
   way.go = function (at) { map.setCenter(at); if (map.getZoom() < 16) map.setZoom(16) }
   way.street = function (at, shut) {
@@ -38,5 +41,5 @@
   if (!window.mapsKey) { done.no(Error('none')); return }
   var s = document.createElement('script'); s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(window.mapsKey) + '&v=quarterly&loading=async&callback=familyMapStart&language=en-GB&region=GB'; s.onerror = function () { done.no(Error('load')) }; document.head.append(s)
   // To look at it with nobody real on it
-  if (location.search === '?try') way.ready.then(function () { var l = [['Ann', 51.5007, -0.1246], ['Ben', 51.5033, -0.1196]].map(function (x) { var e = document.createElement('div'); e.className = 'pin'; e.innerHTML = '<div class="face">' + x[0][0] + '</div><i></i><em>' + x[0] + '</em>'; var at = { lat: x[1], lng: x[2] }; way.put(x[0], at, e, function () { way.street(at, function () { }) }); return at }); way.fit(l) })
+  if (location.search === '?try') way.ready.then(function () { var l = [['Ann', 51.5007, -0.1246], ['Ben', 51.5033, -0.1196]].map(function (x) { var e = document.createElement('div'); e.className = 'pin'; e.innerHTML = '<div class="face">' + x[0][0] + '</div><i></i><em>' + x[0] + '</em>'; var at = { lat: x[1], lng: x[2] }; way.put(x[0], at, e, function () { way.street(at, function () { }) }); return at }); way.fit(l); way.places([{ name: 'School', lat: 51.5025, lng: -.1225, near: 120 }]) })
 })()
