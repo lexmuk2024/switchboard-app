@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="origin"><meta name="robots" content="noindex"><meta name="theme-color" content="#04202c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Family"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Family</title><meta property="og:title" content="Join us on Family"><meta property="og:description" content="See where each other are. For iPhone."><meta property="og:image" content="https://lexmuk2024.github.io/switchboard-app/family/icon.png">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png"><link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
+<div id="warn" class="warn" hidden></div>
+<main id="setup" hidden>
+<img class="logo" src="../icon.png" alt=""><h1 id="hi">Join us on Family</h1><p class="lead">We can all see where each other are on a map. You can pause it whenever you like.</p>
+<h2>1. Get OwnTracks</h2><p>It's free, and it's what lets your iPhone share where it is.</p><a class="b go" href="https://apps.apple.com/app/owntracks/id692424691">Get OwnTracks</a>
+<p>Open it once. When it asks about your location, say yes.</p>
+<h2>2. Turn on one switch</h2><p>In OwnTracks, tap the <b>i</b> at the top of the map, then <b>Settings</b>, then <b>Remote Control</b>. Turn on <b>Allow external configuration</b>.</p>
+<h2>3. Set it up</h2><p>Come back here and tap this. Say yes to what OwnTracks asks.</p><a class="b go" id="cfg" href="#">Set up OwnTracks for me</a>
+<h2>4. Let it work in the background</h2><p>Go to your iPhone's <b>Settings</b>, then <b>Apps</b>, <b>OwnTracks</b>, <b>Location</b>. Choose <b>Always</b> and leave <b>Precise Location</b> on.</p>
+<h2>5. Send your first one</h2><p>In OwnTracks, tap the arrow at the top of the map to send where you are. Then come back here. The map opens by itself once it arrives.</p>
+<p id="wait" class="wait">Waiting for your first one</p><button class="b" id="skip">Show me the map now</button>
+<p class="small">Only do this if you know who sent it to you. Everyone in the family will be able to see where you are.</p>
+</main>
+<div id="app" hidden><div id="map"></div><button id="all">All</button>
+<section id="list"><div id="card" hidden></div><p id="me"></p><div id="people"></div>
+<button class="b" id="pause"></button><button class="b" id="pic">Choose my picture</button><input type="file" id="file" accept="image/*" hidden><button class="b" id="again">Show the setup steps</button>
+<p class="small" id="home">To keep this handy, tap Share in Safari, then Add to Home Screen.</p></section></div>
+<script src="nacl.js"></script><script src="leaflet.js"></script><script src="app.js"></script></body></html>

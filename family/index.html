@@ -21,7 +21,7 @@ p.t{margin:-4px 4px 22px;color:#a5dcea;font-size:16px}details{border-top:1px sol
 (function(){
   var $=function(i){return document.getElementById(i)}, m=/FAM1\.[\w-]{43}\.[\w-]{20,}(~[^\s~&#]{1,80})?/.exec(location.hash), ua=navigator.userAgent
   function stop(t){$('stop').textContent=t;$('stop').hidden=false}
-  if(/iPhone|iPad|iPod/.test(ua)){stop("Family is only for Android phones at the moment, so it won't go on an iPhone yet.");$('steps').hidden=true;return}
+  if(/iPhone|iPad|iPod/.test(ua)){stop("This link is for Android. iPhones have their own, so ask whoever sent it to tap Invite an iPhone and send you that one.");$('steps').hidden=true;return}
   if(!m){stop("Part of this link is missing. Ask for it again, then tap the whole thing.");$('open').hidden=true;return}
   if(m[1]){try{var n=decodeURIComponent(m[1].slice(1)).slice(0,24);$('hi').textContent=n+", join us on Family"}catch(e){}}
   if(n==="Home helper"){$('hi').textContent="Set up your home helper";document.querySelector('.lead').textContent="For a spare phone that stays at home, on charge and on your Wi-Fi. It wakes the PC when you're out.";$('open').textContent="2. Open Family and finish";$('t2').textContent="Tap Yes, this phone stays at home. Say yes to what it asks, and that's it."}
