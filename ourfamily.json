@@ -1,6 +1,6 @@
 {
-  "code": 13,
-  "file": "ourfamily-13.apk",
-  "sha256": "934e2ac9f474639394e5344126348daf18eda0897ad7b319e0395d5cf2d3a8b9",
-  "notes": "iPhones can join. Tap Invite an iPhone, put in their name and send it. Update the go-between script first."
+  "code": 14,
+  "file": "ourfamily-14.apk",
+  "sha256": "189776e69cf43d9b9e460e1cb358a07e43fe80f8a765871fc4d0720dcafe170e",
+  "notes": "Tells you if an iPhone goes quiet for 12 hours. You can turn that off for each iPhone at the bottom."
 }
