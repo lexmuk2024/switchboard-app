@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#04202c">
+<title>Join us on Family</title><meta property="og:title" content="Join us on Family"><meta property="og:description" content="See where each other are. Tap to install, then open it. For Android."><meta property="og:image" content="https://lexmuk2024.github.io/switchboard-app/family/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#07394c,#04202c 55%,#01070b);color:#fff;font:19px/1.45 system-ui,sans-serif;padding:32px 22px 48px}
+main{max-width:440px;margin:auto}img{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 14px}h1{font-size:34px;line-height:1.15;text-align:center;margin:0 0 8px}.lead{text-align:center;color:#a5dcea;margin:0 0 28px}
+.b{display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:21px;padding:18px;border-radius:16px;margin:0 0 14px;border:2px solid #2b7f95;color:#a5dcea;background:#062733}.b.go{background:#4fe3ff;border-color:#4fe3ff;color:#04202a}
+p.t{margin:-4px 4px 22px;color:#a5dcea;font-size:16px}details{border-top:1px solid #1b5266;padding:14px 4px}summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:#c8e9f1;font-size:17px}[hidden]{display:none!important}.warn{background:#3a2208;border:1px solid #ff9a3d;border-radius:14px;padding:14px 16px;margin:0 0 20px}
+</style></head><body><main>
+<img src="icon.png" alt=""><h1 id="hi">Join us on Family</h1><p class="lead">We can all see where each other are on a map. You can pause it whenever you like.</p>
+<div id="stop" class="warn" hidden></div>
+<div id="steps">
+<a class="b go" id="get" href="https://raw.githubusercontent.com/lexmuk2024/switchboard-app/main/Family.apk">1. Install</a><p class="t" id="t1">When it's downloaded, tap Open, then Install.</p>
+<a class="b" id="open" href="#">2. Open Family and join</a><p class="t">It already knows who you are. Say yes to what it asks, and that's it.</p>
+<details><summary>It says my phone can't install it</summary><p>Tap Settings on that message, turn on "Allow from this source", then go back and tap Install.</p></details>
+<details><summary>It says the app is unknown or might be harmful</summary><p>Android says that about any app that isn't from the Play Store. If you trust whoever sent you this, tap More details, then Install anyway.</p></details>
+<details><summary>I can't find what I downloaded</summary><p>Swipe down from the top of the screen and tap Family.apk. It's in your Downloads too.</p></details>
+</div></main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, m=/FAM1\.[\w-]{43}\.[\w-]{20,}(~[^\s~&#]{1,80})?/.exec(location.hash), ua=navigator.userAgent
+  function stop(t){$('stop').textContent=t;$('stop').hidden=false}
+  if(/iPhone|iPad|iPod/.test(ua)){stop("Family is only for Android phones at the moment, so it won't go on an iPhone yet.");$('steps').hidden=true;return}
+  if(!m){stop("Part of this link is missing. Ask for it again, then tap the whole thing.");$('open').hidden=true;return}
+  if(m[1]){try{var n=decodeURIComponent(m[1].slice(1)).slice(0,24);$('hi').textContent=n+", join us on Family"}catch(e){}}
+  if(!/Android/.test(ua))stop("Open this link on your Android phone.")
+  if(/FBAN|FBAV|FB_IAB|Instagram/.test(ua))stop("Tap the three dots at the top and choose Open in Chrome first. It can't install from in here.")
+  $('open').href="intent://join?i="+m[0]+"#Intent;scheme=ourfamily;package=switchboard.family;S.browser_fallback_url="+encodeURIComponent(location.href)+";end"
+  function second(){$('get').classList.remove('go');$('open').classList.add('go')}
+  $('get').addEventListener('click',function(){try{navigator.clipboard.writeText(location.href).catch(function(){})}catch(e){}
+    $('t1').textContent="Downloading. When it's done, tap Open, then Install. Come back here if you get lost.";setTimeout(second,1500)})
+})()
+</script></body></html>
