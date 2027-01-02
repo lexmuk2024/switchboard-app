@@ -1,6 +1,6 @@
 {
-  "code": 17,
-  "file": "ourfamily-17.apk",
-  "sha256": "b936c5b1f671b7c34535ea5d862ab5ee4bfe84d61d0c667c0617ad16bf9d978e",
-  "notes": "Google's own map, and Street View when you tap someone. Updates now work on Xiaomi phones that blocked them."
+  "code": 19,
+  "file": "ourfamily-19.apk",
+  "sha256": "017ae0a2b8e713987b78adb599920b8ee3c18f92a7119c99f87d9794557c6e1d",
+  "notes": "Full-screen map, with everyone along the bottom. Everything else is under Options."
 }
