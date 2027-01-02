@@ -12,7 +12,7 @@ p.t{margin:-4px 4px 22px;color:#a5dcea;font-size:16px}details{border-top:1px sol
 <div id="stop" class="warn" hidden></div>
 <div id="steps">
 <a class="b go" id="get" href="https://raw.githubusercontent.com/lexmuk2024/switchboard-app/main/Family.apk">1. Install</a><p class="t" id="t1">When it's downloaded, tap Open, then Install.</p>
-<a class="b" id="open" href="#">2. Open Family and join</a><p class="t">It already knows who you are. Say yes to what it asks, and that's it.</p>
+<a class="b" id="open" href="#">2. Open Family and join</a><p class="t" id="t2">It already knows who you are. Say yes to what it asks, and that's it.</p>
 <details><summary>It says my phone can't install it</summary><p>Tap Settings on that message, turn on "Allow from this source", then go back and tap Install.</p></details>
 <details><summary>It says the app is unknown or might be harmful</summary><p>Android says that about any app that isn't from the Play Store. If you trust whoever sent you this, tap More details, then Install anyway.</p></details>
 <details><summary>I can't find what I downloaded</summary><p>Swipe down from the top of the screen and tap Family.apk. It's in your Downloads too.</p></details>
@@ -24,6 +24,7 @@ p.t{margin:-4px 4px 22px;color:#a5dcea;font-size:16px}details{border-top:1px sol
   if(/iPhone|iPad|iPod/.test(ua)){stop("Family is only for Android phones at the moment, so it won't go on an iPhone yet.");$('steps').hidden=true;return}
   if(!m){stop("Part of this link is missing. Ask for it again, then tap the whole thing.");$('open').hidden=true;return}
   if(m[1]){try{var n=decodeURIComponent(m[1].slice(1)).slice(0,24);$('hi').textContent=n+", join us on Family"}catch(e){}}
+  if(n==="Home helper"){$('hi').textContent="Set up your home helper";document.querySelector('.lead').textContent="For a spare phone that stays at home, on charge and on your Wi-Fi. It wakes the PC when you're out.";$('open').textContent="2. Open Family and finish";$('t2').textContent="Tap Yes, this phone stays at home. Say yes to what it asks, and that's it."}
   if(!/Android/.test(ua))stop("Open this link on your Android phone.")
   if(/FBAN|FBAV|FB_IAB|Instagram/.test(ua))stop("Tap the three dots at the top and choose Open in Chrome first. It can't install from in here.")
   $('open').href="intent://join?i="+m[0]+"#Intent;scheme=ourfamily;package=switchboard.family;S.browser_fallback_url="+encodeURIComponent(location.href)+";end"
