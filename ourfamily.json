@@ -1,6 +1,6 @@
 {
-  "code": 14,
-  "file": "ourfamily-14.apk",
-  "sha256": "189776e69cf43d9b9e460e1cb358a07e43fe80f8a765871fc4d0720dcafe170e",
-  "notes": "Tells you if an iPhone goes quiet for 12 hours. You can turn that off for each iPhone at the bottom."
+  "code": 17,
+  "file": "ourfamily-17.apk",
+  "sha256": "b936c5b1f671b7c34535ea5d862ab5ee4bfe84d61d0c667c0617ad16bf9d978e",
+  "notes": "Google's own map, and Street View when you tap someone. Updates now work on Xiaomi phones that blocked them."
 }
