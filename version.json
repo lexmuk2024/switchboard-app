@@ -1,6 +1,6 @@
 {
-  "code": 55,
-  "file": "switchboard-55.apk",
-  "sha256": "cfbe9fb8a288abaad8d43d11a0f00bee3b36718b532214e6315b90ceb7400730",
-  "notes": "You can turn the PC on when you're out. It needs a spare Android phone left at home: set it up from Family, with Set up a home helper.\n"
+  "code": 66,
+  "file": "switchboard-66.apk",
+  "sha256": "ea12d2f450cf5750e843bd5e7bdf34e8251bba28c1a46c4f66fd6acb4970e91d",
+  "notes": "The family page now runs on our own Family app. Tap the middle to open our map. Life360 is gone from Switchboard.\n \n"
 }
