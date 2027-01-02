@@ -1,6 +1,6 @@
 {
-  "code": 50,
-  "file": "switchboard-50.apk",
-  "sha256": "90ba3393cf319b6e32760d23a9acb7961552dc638ba7cf1b29c236262256b7c1",
-  "notes": "Your family dial now works with the new Family app as well as the old one."
+  "code": 53,
+  "file": "switchboard-53.apk",
+  "sha256": "769ea6ea5cc8977265f937c4a0a4eee95f8b96a782c324030e8e9200e8641933",
+  "notes": "The news on the Canada page is now good news only.\n"
 }
