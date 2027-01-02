@@ -24,7 +24,9 @@
   way.go = function (at) { map.setCenter(at); if (map.getZoom() < 16) map.setZoom(16) }
   way.street = function (at, shut) {
     $('shut').hidden = false; $('none').hidden = false; $('none').textContent = 'Looking for a street picture'; $('shut').onclick = function () { $('s').hidden = $('none').hidden = $('shut').hidden = true; if (pano) pano.setVisible(false); shut() }
-    new google.maps.StreetViewService().getPanorama({ location: at, radius: 100, sources: [google.maps.StreetViewSource.OUTDOOR] }).then(function (r) {
+    // Google's own street pictures first, and only then ones people have added
+    var find = new google.maps.StreetViewService(), ask = function (from) { return find.getPanorama({ location: at, radius: 100, sources: [from] }) }
+    ask('google').catch(function () { return ask('outdoor') }).then(function (r) {
       if ($('shut').hidden) return; $('s').hidden = false; $('none').hidden = true; var from = r.data.location.latLng, a = from.lat() * Math.PI / 180, b = at.lat * Math.PI / 180, d = (at.lng - from.lng()) * Math.PI / 180
       var turn = (Math.atan2(Math.sin(d) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(d)) * 180 / Math.PI + 360) % 360
       if (!pano) pano = new google.maps.StreetViewPanorama($('s'), { addressControl: false, fullscreenControl: false, zoomControl: false, motionTracking: false, motionTrackingControl: false, enableCloseButton: false })
