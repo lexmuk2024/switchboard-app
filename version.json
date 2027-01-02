@@ -1,6 +1,6 @@
 {
-  "code": 66,
-  "file": "switchboard-66.apk",
-  "sha256": "ea12d2f450cf5750e843bd5e7bdf34e8251bba28c1a46c4f66fd6acb4970e91d",
-  "notes": "The family page now runs on our own Family app. Tap the middle to open our map. Life360 is gone from Switchboard.\n \n"
+  "code": 67,
+  "file": "switchboard-67.apk",
+  "sha256": "e17eb720136665106a37e89a77249a638a9986e46152df0b18011c17eb3ef319",
+  "notes": "The family page says which place people are at, from the places set up in the Family app.\n"
 }
